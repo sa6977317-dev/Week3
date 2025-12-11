@@ -2,7 +2,7 @@ import express from "express";
 import dbConnect from "./dbConnect.js";
 import dotenv from "dotenv";
 import cors from "cors";
-import health from "./routers/health.js";
+import route from "./routers/routes.js";
 
 // Load settings from the .env file
 dotenv.config();
@@ -22,7 +22,7 @@ server.use(cors({ origin: "*" }));
 server.use(express.json());
 
 // Register routes
-server.get("/health", health);
+server.use("/", route);
 
 // Launch the server
 server.listen(PORT, () => {

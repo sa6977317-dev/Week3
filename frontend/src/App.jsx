@@ -1,11 +1,13 @@
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
-import Index from ".";
+import AuthPage from "./Auth/Auth";
+import Home from "./Home/home";
 
 const App = () => {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Index />} />
+        <Route path="/auth" element={<AuthPage />} />
+        <Route path="/home" element={<Home />} />
       </Routes>
     </Router>
   );
