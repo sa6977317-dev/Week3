@@ -1,51 +1,20 @@
 import express from "express";
-import { check } from "express-validator";
-import loginUser from "../Controllers/LoginUser.js";
-import registerUser from "../Controllers/SignUp.js";
+import createNewTask from "../Controllers/CreateTask.js";
+import getUserTasks from "../Controllers/GetUserTasks.js";
+import markTaskComplete from "../Controllers/UpdateTasks.js";
+import removeTask from "../Controllers/DeleteTask.js";
+import editTaskController from "../Controllers/EditTask.js";
 
 let router = express.Router();
 
-router.post(
-  "/signup",
-  // ==== SIGN UP VALIDATIONS
-  [
-    check("name")
-      .notEmpty()
-      .withMessage("Name is required")
-      .isLength({ min: 3 })
-      .withMessage("Name must be at least 3 characters long"),
+router.post("/createtask", createNewTask);
 
-    check("email")
-      .notEmpty()
-      .withMessage("Email is required")
-      .isEmail()
-      .withMessage("Enter a valid email"),
+router.delete("/removetask", removeTask);
 
-    check("password")
-      .notEmpty()
-      .withMessage("Password is required")
-      .isLength({ min: 6 })
-      .withMessage("Password must be at least 6 characters long"),
-  ],
-  registerUser
-);
+router.get("/getUserTasks", getUserTasks);
 
-router.post(
-  "/login",
-  // ==== LOGIN  VALIDATIONS
-  [
-    check("email")
-      .notEmpty()
-      .withMessage("Email is required")
-      .isEmail()
-      .withMessage("Enter a valid email"),
+router.post("/completetask", markTaskComplete);
 
-    check("password")
-      .notEmpty()
-      .withMessage("Password is required")
-      .isLength({ min: 6 })
-      .withMessage("Password must be at least 6 characters long"),
-  ],
-  loginUser
-);
+router.post("/edittask", editTaskController);
+
 export default router;
